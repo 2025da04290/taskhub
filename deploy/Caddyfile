@@ -1,0 +1,18 @@
+# DOMAIN=app.example.com -> automatic HTTPS. DOMAIN=:80 -> plain HTTP (local / IP only).
+{$DOMAIN} {
+	encode gzip
+
+	handle /api/* {
+		reverse_proxy backend:8080
+	}
+
+	handle /actuator/health {
+		reverse_proxy backend:8080
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

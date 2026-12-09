@@ -1,0 +1,68 @@
+<main class="page">
+  <header>
+    <h1>TaskHub</h1>
+    <p class="sub">Spring Boot + Angular + Postgres, running on DigitalOcean</p>
+  </header>
+
+  <form class="card add" (submit)="$event.preventDefault(); add()">
+    <input
+      type="text"
+      placeholder="What needs doing?"
+      maxlength="200"
+      [value]="title()"
+      (input)="title.set($any($event.target).value)"
+      aria-label="Task title"
+    />
+    <input
+      type="text"
+      placeholder="Details (optional)"
+      maxlength="2000"
+      [value]="description()"
+      (input)="description.set($any($event.target).value)"
+      aria-label="Task description"
+    />
+    <button type="submit" [disabled]="!title().trim()">Add task</button>
+  </form>
+
+  <div class="toolbar">
+    <label>
+      Show
+      <select [value]="filter()" (change)="setFilter($any($event.target).value)">
+        <option value="">All</option>
+        @for (s of statuses; track s) {
+          <option [value]="s">{{ s.replace('_', ' ') }}</option>
+        }
+      </select>
+    </label>
+    @if (loading()) {
+      <span class="muted">Loading…</span>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <ul class="list">
+    @for (t of tasks(); track t.id) {
+      <li class="card item">
+        <div class="body">
+          <strong [class.done]="t.status === 'DONE'">{{ t.title }}</strong>
+          @if (t.description) {
+            <span class="muted">{{ t.description }}</span>
+          }
+        </div>
+        <select [value]="t.status" (change)="setStatus(t, $any($event.target).value)" [attr.aria-label]="'Status of ' + t.title">
+          @for (s of statuses; track s) {
+            <option [value]="s">{{ s.replace('_', ' ') }}</option>
+          }
+        </select>
+        <button type="button" class="danger" (click)="remove(t)" [attr.aria-label]="'Delete ' + t.title">Delete</button>
+      </li>
+    } @empty {
+      @if (!loading() && !error()) {
+        <li class="muted empty">No tasks yet. Add one above.</li>
+      }
+    }
+  </ul>
+</main>

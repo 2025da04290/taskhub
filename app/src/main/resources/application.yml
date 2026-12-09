@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: taskhub
+  datasource:
+    # Override in any environment with SPRING_DATASOURCE_URL / _USERNAME / _PASSWORD
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/taskhub}
+    username: ${SPRING_DATASOURCE_USERNAME:taskhub}
+    password: ${SPRING_DATASOURCE_PASSWORD:taskhub}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # schema is owned by Flyway
+  flyway:
+    enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true

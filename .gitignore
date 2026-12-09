@@ -1,0 +1,10 @@
+target/
+node_modules/
+ui/dist/
+ui/.angular/
+.idea/
+*.iml
+.vscode/
+.env
+*.log
+.DS_Store
